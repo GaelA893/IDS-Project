@@ -1,0 +1,43 @@
+{
+  "tag": "main_ARP_MitM_m1_train1000000_fm100000_ad900000_lr0.1_hr0.75",
+  "group": "main",
+  "attack": "ARP_MitM",
+  "m": 1,
+  "args": {
+    "attack": "ARP_MitM",
+    "m": 1,
+    "train_packets": 1000000,
+    "train_frac": null,
+    "fm_grace": null,
+    "ad_grace": null,
+    "lr": 0.1,
+    "hidden_ratio": 0.75,
+    "limit": null,
+    "seed": 0,
+    "group": "main",
+    "out": "C:\\Users\\User\\IDS-Project\\results"
+  },
+  "n_packets": 2504267,
+  "n_train": 1000000,
+  "fm_grace": 100000,
+  "ad_grace": 900000,
+  "seconds": 7883.1,
+  "python": "3.12.1",
+  "metrics": {
+    "n": 1504267,
+    "malicious_frac": 0.7613488828778402,
+    "auc": 0.5314934879929313,
+    "eer": 0.4898956262558678,
+    "tpr@fpr=0": 0.0,
+    "tpr@fpr=0.001": 0.0017856020229255582,
+    "vs_paper": {
+      "paper_auc": 0.79499,
+      "ours_auc": 0.5314934879929313,
+      "delta_auc": -0.2634965120070687,
+      "paper_eer": 0.23152,
+      "ours_eer": 0.4898956262558678,
+      "delta_eer": 0.2583756262558678,
+      "reproduced": false
+    }
+  }
+}
