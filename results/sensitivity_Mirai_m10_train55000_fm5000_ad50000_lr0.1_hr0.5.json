@@ -1,0 +1,43 @@
+{
+  "tag": "sensitivity_Mirai_m10_train55000_fm5000_ad50000_lr0.1_hr0.5",
+  "group": "sensitivity",
+  "attack": "Mirai",
+  "m": 10,
+  "args": {
+    "attack": "Mirai",
+    "m": 10,
+    "train_packets": 55000,
+    "train_frac": null,
+    "fm_grace": 5000,
+    "ad_grace": 50000,
+    "lr": 0.1,
+    "hidden_ratio": 0.5,
+    "limit": null,
+    "seed": 0,
+    "group": "sensitivity",
+    "out": "C:\\Users\\Main\\Downloads\\IDS-Project\\results"
+  },
+  "n_packets": 764137,
+  "n_train": 55000,
+  "fm_grace": 5000,
+  "ad_grace": 50000,
+  "seconds": 145.0,
+  "python": "3.12.10",
+  "metrics": {
+    "n": 709137,
+    "malicious_frac": 0.9060534142203833,
+    "auc": 0.9473760632667297,
+    "eer": 0.0955531917008221,
+    "tpr@fpr=0": 0.8772886589594656,
+    "tpr@fpr=0.001": 0.881699444060537,
+    "vs_paper": {
+      "paper_auc": 0.99919,
+      "ours_auc": 0.9473760632667297,
+      "delta_auc": -0.05181393673327028,
+      "paper_eer": 0.00317,
+      "ours_eer": 0.0955531917008221,
+      "delta_eer": 0.0923831917008221,
+      "reproduced": false
+    }
+  }
+}
