@@ -1,0 +1,43 @@
+{
+  "tag": "main_Mirai_m1_train55000_fm5000_ad50000_lr0.1_hr0.75",
+  "group": "main",
+  "attack": "Mirai",
+  "m": 1,
+  "args": {
+    "attack": "Mirai",
+    "m": 1,
+    "train_packets": 55000,
+    "train_frac": null,
+    "fm_grace": 5000,
+    "ad_grace": 50000,
+    "lr": 0.1,
+    "hidden_ratio": 0.75,
+    "limit": null,
+    "seed": 0,
+    "group": "main",
+    "out": "C:\\Users\\night\\Documents\\IDS-Project\\results"
+  },
+  "n_packets": 764137,
+  "n_train": 55000,
+  "fm_grace": 5000,
+  "ad_grace": 50000,
+  "seconds": 3274.1,
+  "python": "3.15.2",
+  "metrics": {
+    "n": 709137,
+    "malicious_frac": 0.9060534142203833,
+    "auc": 0.9515626467815717,
+    "eer": 0.09733421911406548,
+    "tpr@fpr=0": 0.8781446687708945,
+    "tpr@fpr=0.001": 0.8817508046492227,
+    "vs_paper": {
+      "paper_auc": 0.99857,
+      "ours_auc": 0.9515626467815717,
+      "delta_auc": -0.047007353218428305,
+      "paper_eer": 0.0032,
+      "ours_eer": 0.09733421911406548,
+      "delta_eer": 0.09413421911406548,
+      "reproduced": false
+    }
+  }
+}
