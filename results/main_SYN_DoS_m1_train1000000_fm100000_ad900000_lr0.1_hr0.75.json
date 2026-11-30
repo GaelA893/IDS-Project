@@ -1,0 +1,43 @@
+{
+  "tag": "main_SYN_DoS_m1_train1000000_fm100000_ad900000_lr0.1_hr0.75",
+  "group": "main",
+  "attack": "SYN_DoS",
+  "m": 1,
+  "args": {
+    "attack": "SYN_DoS",
+    "m": 1,
+    "train_packets": 1000000,
+    "train_frac": null,
+    "fm_grace": null,
+    "ad_grace": null,
+    "lr": 0.1,
+    "hidden_ratio": 0.75,
+    "limit": null,
+    "seed": 0,
+    "group": "main",
+    "out": "C:\\Users\\Main\\Downloads\\IDS-Project\\results"
+  },
+  "n_packets": 2771276,
+  "n_train": 1000000,
+  "fm_grace": 100000,
+  "ad_grace": 900000,
+  "seconds": 3411.6,
+  "python": "3.12.10",
+  "metrics": {
+    "n": 1771276,
+    "malicious_frac": 0.003973406741806472,
+    "auc": 0.7976575619367572,
+    "eer": 0.2903070200679207,
+    "tpr@fpr=0": 0.00014208581983518045,
+    "tpr@fpr=0.001": 0.07061665245808468,
+    "vs_paper": {
+      "paper_auc": 0.92289,
+      "ours_auc": 0.7976575619367572,
+      "delta_auc": -0.1252324380632428,
+      "paper_eer": 0.13557,
+      "ours_eer": 0.2903070200679207,
+      "delta_eer": 0.1547370200679207,
+      "reproduced": false
+    }
+  }
+}
