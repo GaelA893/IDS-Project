@@ -28,3 +28,11 @@ def test_tpr_at_fpr_bound():
     assert tpr_at_fpr(y, s, 0.0) == 0.5
     assert tpr_at_fpr(y, s, 0.25) == 1.0
     assert 0 <= eer(y, s) <= 0.5
+
+def test_hand_example():
+    # 4 normal packets, 4 attacks; exactly one normal packet scores above one attack
+    y = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+    s = np.array([1, 2, 3, 6, 5, 7, 8, 9])
+    m = all_metrics(y, s)
+    assert abs(m["auc"] - 15 / 16) < 1e-9   # 15 of the 16 (normal, attack) pairs ranked correctly
+    assert abs(m["eer"] - 0.25) < 1e-9      # at threshold 6: 1 of 4 normals flagged, 1 of 4 attacks missed
