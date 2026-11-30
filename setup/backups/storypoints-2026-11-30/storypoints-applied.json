@@ -15,7 +15,8 @@
     31,
     32,
     33,
-    41
+    41,
+    47
   ],
   "created_issues": [
     45,
@@ -28,5 +29,6 @@
     "demo": 46,
     "board": 47,
     "logistics": 48
-  }
+  },
+  "closed_pr42": true
 }
