@@ -12,6 +12,14 @@
 # repo collaborators (Settings → Collaborators) before they can be assigned.
 set -euo pipefail
 
+# Superseded (Nov 30): issues, milestones and points have changed since this was written, and
+# re-running it would recreate old milestones and issues. For the board use setup/create_board.sh.
+if [ "${FORCE_BOOTSTRAP:-}" != "1" ]; then
+  echo "This script is superseded; use setup/create_board.sh for the Project board." >&2
+  echo "(Set FORCE_BOOTSTRAP=1 to run it anyway.)" >&2
+  exit 1
+fi
+
 REPO="${REPO:-GaelA893/IDS-Project}"
 OWNER="${REPO%%/*}"
 PROJECT_TITLE="${PROJECT_TITLE:-Kitsune Reproduction}"
