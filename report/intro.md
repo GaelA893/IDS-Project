@@ -2,10 +2,10 @@
 
 **Owner:** Gael
 
-*What a network intrusion detection system (IDS) does, and why unsupervised anomaly detection matters (no labelled attacks needed). 2 to 3 sentences.*
+Network Intrusion Detection Systems (NIDS) watch incoming and outgoing network traffic and raise alerts for review once they've detected something that looks like an attack. Signature-based systems, such as Suricata (one of the baselines used in the original paper), only catch attacks that have been outlined by a predefined rule. Anomaly-based systems, however, operate according to the opposite approach: they learn what normal traffic looks like and then flag deviations from the norm. They don't require labelled attack data and, in theory, are able to catch attacks that nobody has ever seen before.
 
-*What Kitsune is: per-packet traffic statistics → an ensemble of small autoencoders (KitNET) → a reconstruction-error (RMSE) anomaly score. Cite Mirsky et al. (2018). 3 to 4 sentences.*
+Kitsune (Mirsky et al., 2018) is an anomaly-based NIDS designed to be online, unsupervised, and lightweight enough to run on a router or a Raspberry Pi. It processes incoming packets one at a time and discards each packet after use. For every packet, a feature extractor computes 115 incremental statistics that summarize recent traffic from a specific sender, conversation, and connection. A feature mapper groups correlated statistics into small clusters. KitNET, an ensemble of small autoencoders (one per cluster) feeding an output autoencoder, then tries to reconstruct them (Mirsky et al., 2018, Fig. 1). The reconstruction error (RMSE) is the anomaly score: the less a packet resembles the traffic seen during training, the higher the score it receives.
 
-*Why reproduce it: what a reproduction study is and why it matters. 2 sentences.*
+A reproduction study, which our project is, checks whether a published result still holds when the experiment is rebuilt and conducted by someone else. Results in machine-learning security often depend on settings a paper does not state, so a reproduction tests both the paper's claim and how complete its reporting is. For our study, we use the authors' own dataset and their own KitNET code, so any difference we find points to an unstated setting or an evaluation choice rather than to a reimplementation error.
 
-*Our claim, word for word from the proposal: Kitsune (m = 10) reaches the AUC and EER in Fig. 9 on Mirai, SYN DoS and ARP MitM; reproduced = both within ±0.02.*
+Our claim is that "Kitsune with ensemble size m = 10 reaches the AUC and EER in Fig. 9 on three attacks": Mirai, SYN DoS and ARP MitM. "An attack counts as reproduced if our AUC and our EER are each within 0.02 of the paper's value." We also ran the single-autoencoder variant (m = 1) for comparison.
