@@ -20,7 +20,7 @@ Targets live in [`configs/paper_targets.json`](configs/paper_targets.json). The 
 
 ## Results
 
-**None of the six configurations reproduced** within ±0.02 on both AUC and EER. SYN DoS with *m* = 10 came closest (and beat the paper); the *m* = 1 runs fell furthest short.
+**None of the six configurations reproduced** within ±0.02 on both AUC and EER. SYN DoS with *m* = 10 came closest (and beat the paper); the *m* = 1 runs on SYN DoS and ARP MitM fell furthest short.
 
 | Attack | *m* | Paper AUC | Our AUC | Paper EER | Our EER | Reproduced? |
 |---|---:|---:|---:|---:|---:|:-:|
@@ -83,7 +83,7 @@ results/*.npy                git-ignored (raw anomaly scores, ~20 MB each)
 
 ## Team and plan
 
-Three people, one phase, due **Thu Dec 3, 2026** (presentation day). Each person owns one attack from start to finish
+Three people, one phase: presentation on **Tue Dec 1, 2026**, deliverables due **Thu Dec 3, 2026**. Each person owns one attack from start to finish
 (runs, figures, results section, slides) plus one cross-cutting task, so the work is split evenly. Tasks are GitHub issues.
 
 | Person | Attack | Cross-cutting task | Report sections |
@@ -93,8 +93,8 @@ Three people, one phase, due **Thu Dec 3, 2026** (presentation day). Each person
 | meggy (@megifrausto-design) | ARP MitM | Paper targets (#6), metrics + comparison (#11) | results-arp-mitm, comparison, discussion |
 
 Status on **Mon Nov 30**: all six main runs, figures, the comparison table, sensitivity runs and the environment record are merged,
-and nothing was cut. Still open: discussion (#16), slides (#17, due Wed Dec 2), the wiki report's Discussion page (#45),
-contribution table (#41) and the presentation on **Thu Dec 3**.
+and nothing was cut. Still open: slides (#17) for the presentation on **Tue Dec 1**; discussion (#16), the wiki report's Discussion page (#45)
+and the contribution table (#41), all due with the deliverables on **Thu Dec 3**.
 
 Working rules: one branch and one pull request per issue, PR description says `Closes #N`, and someone other than the author
 reviews it (Gael reviews L1PsterGram, L1PsterGram reviews meggy, meggy reviews Gael). Commits are our record of effort.
@@ -102,7 +102,7 @@ reviews it (Gael reviews L1PsterGram, L1PsterGram reviews meggy, meggy reviews G
 ## Known reproduction issues (details in the wiki)
 
 * **Mirai can't use the paper's "first 1M packets" training rule**: it has 764,137 packets and its attack runs from packet 121,621 to the end. We train on its first 55,000 packets (the authors' own Kitsune-py settings), which are all benign and leave benign packets for testing (#12).
-* The paper's other Mirai option, training on the first 43.7 % (Table III times), includes 212,306 attack packets and leaves **zero** benign test packets, so AUC and EER can't even be computed (#14).
+* Our first Mirai approximation, training on the first 43.7 % (from the Table III times, #12), includes 212,306 attack packets and leaves **zero** benign test packets, so AUC and EER can't even be computed (#14).
 * The paper gives no numeric learning rate, grace periods, or threshold; we use the authors' code defaults. Changing the learning rate (0.1 → 0.01) or hidden ratio (0.75 → 0.5) moves Mirai's AUC by at most 0.006, far less than our 0.05 gap (#14).
 * The authors' code uses `np.Inf`, which was removed in NumPy 2.0; `run_kitnet.py` adds a one-line shim.
 
