@@ -126,4 +126,4 @@ Points were assigned on **Nov 30, 2026**. For stories already finished by then, 
 **AI assistance** (each member fills in their own line, #41):
 - Gael: *to be filled in*
 - L1PsterGram: *to be filled in*
-- meggy: *to be filled in*
+- meggy: Used an AI assistant (Antigravity) to troubleshoot Git/Python setup, verify the metric unit test, and help draft/edit markdown write-ups and slide notes; ran all ARP MitM experiments locally and reviewed every change.
