@@ -3,16 +3,20 @@
 **Owner:** meggy
 
 ## What reproduced
-*Each ✅ row with its numbers.*
+None of the six configurations formally reproduced within our ±0.02 criterion on both AUC and EER simultaneously (0 of 6 ✅). However, two primary `m = 10` runs outperformed the paper's metrics: SYN DoS (`m = 10`) achieved AUC 0.97301 vs. 0.95024 (Δ = +0.0228) and EER 0.05358 vs. 0.07735 (Δ = −0.0238), missing ±0.02 by only ~0.003–0.004. ARP MitM (`m = 10`) also slightly beat the paper (AUC 0.62454 vs. 0.58423, Δ = +0.0403; EER 0.42027 vs. 0.45239, Δ = −0.0321), confirming its weak separability.
 
 ## What didn't
-*Each ❌ row, the gap, and the most likely reason. Point to a register ID and to the sensitivity result that supports it.*
+All six runs missed the formal ±0.02 band (6 of 6 ❌), for three distinct reasons:
+
+- **Mirai (`m = 10`: AUC 0.94786 vs. 0.99919, Δ = −0.0513; EER 0.09686 vs. 0.00317, Δ = +0.0937; `m = 1`: AUC 0.95156 vs. 0.99857, Δ = −0.0470; EER 0.09733 vs. 0.00320, Δ = +0.0941).** Sensitivity runs (`report/sensitivity.md`, #14) rule out unstated hyperparameters (**UR-01 / U4, U5**): lowering learning rate (0.1 → 0.01) moved AUC by −0.0062 (EER +0.0105), and lowering hidden ratio (0.75 → 0.50) moved AUC by −0.0005 (EER −0.0013)—far smaller than our ~0.051 gap. Instead, the **training split (UR-04 / U1)** and **capture labeling** dominate. Mirai has only 764,137 packets and attacks start at packet 121,621, making "first 1M packets" impossible; our earlier 43.7% approximation trained on 212,306 attack packets and left zero benign test packets (`n/a` in sensitivity run U1). Using the authors' 55,000-packet split, KitNET catches 87.7% of attacks at 0% FPR (`report/results-mirai.md`, #50), while ~12% of malicious-labeled packets score like benign traffic. Because every packet from 121,621 onward is labeled malicious in one block, ordinary background traffic continuing during the infection likely caps AUC near ~0.95.
+- **SYN DoS (`m = 10` and `m = 1`).** While `m = 10` beat the paper by just over 0.02 (likely minor grace-period or initialization differences under **UR-01, UR-04**), `m = 1` dropped sharply to AUC 0.79766 (Δ = −0.1252) and EER 0.29031 (Δ = +0.1547). Modeling each of the 115 features in an isolated 1-input autoencoder removes cross-feature patterns needed to distinguish SYN floods from noisy benign traffic.
+- **ARP MitM (`m = 10` and `m = 1`).** At `m = 10`, we beat the paper's AUC by +0.0403. At `m = 1`, we saw our largest gap: AUC collapsed to 0.53149 vs. 0.79499 (Δ = −0.2635) and EER rose to 0.48990 vs. 0.23152 (Δ = +0.2584). Relayed MitM traffic closely mirrors normal traffic, and removing feature grouping reduced detection to near-random guessing.
 
 ## Surprises
-*E.g. ARP MitM is weak even in the paper (AUC 0.58 for m = 10, worse than m = 1); Mirai's attack never stops once it starts (#12); the NumPy 2 fix.*
+First, ARP MitM is weak even in Mirsky et al. (2018), where `m = 10` reaches only 0.5842 AUC—paradoxically *worse* than their reported `m = 1` AUC of 0.7950, a reversal we did not replicate. Second, Mirai's attack never stops after packet 121,621 (#12), leaving 90.6% of test packets labeled malicious and creating the ~12% benign-scoring band (#50); Mirai was also the only attack where `m = 1` scored slightly higher in AUC than `m = 10` (0.9516 vs. 0.9479). Third, SYN DoS showed 15 extreme RMSE spikes (~10¹¹) near packet 2.71M across benign and attack packets without greatly changing AUC. Finally, the 2018 KitNET code needed only a one-line NumPy 2 fix (`np.Inf` → `np.inf`), and independent runs on two laptops and Python versions (3.12 vs. 3.15) produced bit-identical Mirai metrics (AUC 0.94786, EER 0.09686).
 
 ## What the authors should have reported
-*The settings we had to guess (from the register), and how that affected the study.*
+Our Underspecification Register (`docs/underspecification_register.md`) flags four key omissions: (1) exact per-attack splits and grace periods (**UR-04 / U1**), especially where 1M packets is impossible; (2) numeric hyperparameters—learning rate, hidden ratio, and any differences between `m = 10` and `m = 1` (**UR-01 / U4, U5**); (3) consistent feature counts (**UR-02 / U2**: 115 in §IV-B vs. 198 in §V-C) and packet-labeling rules during active attacks; and (4) the operational anomaly threshold (**UR-03 / U3**)—avoided here only because AUC and EER are threshold-free—plus pinned software versions (**UR-05**).
 
 ## Limitations
-*Mirai trains on far fewer packets than the other attacks; we used the provided features rather than re-extracting them; we didn't use a time-based split.*
+Mirai trained on only 55,000 packets vs. 1,000,000 for SYN DoS and ARP MitM, exposing KitNET to less benign variety. We also used the authors' pre-extracted 115-feature CSVs rather than re-extracting from raw PCAPs with AfterImage, and used packet-count splits rather than time-based splits (though sensitivity testing showed a naive Table III time ratio fails on Mirai). Finally, sensitivity sweeps covered Mirai `m = 10` only, and our run times reflect Python KitNET rather than the paper's C++ implementation.
