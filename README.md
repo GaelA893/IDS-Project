@@ -114,14 +114,14 @@ Dataset: CC BY 4.0, cite the paper. KitNET code: MIT, © Yisroel Mirsky; fetched
 
 Each piece of work is a user story (a GitHub issue) sized in **story points**; the points are on each issue (`sp:N` label and the story line at the top) and on the Project board. A member's contribution is their story points divided by the team total. **Earned** counts closed stories; **Planned** includes stories still open.
 
-Points were assigned on **Nov 30, 2026**. For stories already finished by then, they were sized after the work was done.
+Points were assigned on **Nov 30, 2026**. For stories already finished by then, they were sized after the work was done. Earned last updated **Nov 30, 2026**; still open: #17, #41, #45.
 
 | Member | Stories: issue (points), ✓ = done | Earned | Planned | Contribution (planned) |
 |---|---|---:|---:|---:|
-| Gael Angulo (@GaelA893) | #2 (1) ✓, #3 (1) ✓, #4 (3) ✓, #12 (5) ✓, #30 (5), #33 (5), #17 (2), #41 (1) | 10 | 23 | 34.8% |
-| L1PsterGram (@L1PsterGram) | #2 (1) ✓, #5 (2) ✓, #14 (5) ✓, #31 (5) ✓, #45 (3), #46 (2), #17 (2), #41 (1) | 13 | 21 | 31.8% |
-| meggy (@megifrausto-design) | #2 (1) ✓, #6 (2) ✓, #7 (3) ✓, #32 (5) ✓, #11 (3), #16 (5), #17 (2), #41 (1) | 11 | 22 | 33.3% |
-| **Team** | | **34** | **66** | **100%** |
+| Gael Angulo (@GaelA893) | #2 (1) ✓, #3 (1) ✓, #4 (3) ✓, #12 (5) ✓, #30 (5) ✓, #33 (5) ✓, #17 (2), #41 (1) | 20 | 23 | 34.8% |
+| L1PsterGram (@L1PsterGram) | #2 (1) ✓, #5 (2) ✓, #14 (5) ✓, #31 (5) ✓, #46 (2) ✓, #45 (3), #17 (2), #41 (1) | 15 | 21 | 31.8% |
+| meggy (@megifrausto-design) | #2 (1) ✓, #6 (2) ✓, #7 (3) ✓, #11 (3) ✓, #16 (5) ✓, #32 (5) ✓, #17 (2), #41 (1) | 19 | 22 | 33.3% |
+| **Team** | | **54** | **66** | **100%** |
 
 **AI assistance** (each member fills in their own line, #41):
 - Gael: *to be filled in*
