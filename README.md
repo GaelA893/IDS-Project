@@ -124,6 +124,6 @@ Points were assigned on **Nov 30, 2026**. For stories already finished by then, 
 | **Team** | | **54** | **66** | **100%** |
 
 **AI assistance** (each member fills in their own line, #41):
-- Gael: *to be filled in*
-- L1PsterGram: *to be filled in*
+- Gael: Used Claude to outline the project scope, user stories, issues, and milestones, as well as to assist with pull requests, GitHub organization, and proofreading reports and slides.
+- L1PsterGram: Used Claude to help with pull requests, proofreading, and with the experiments.
 - meggy: Used an AI assistant (Antigravity) to troubleshoot Git/Python setup, verify the metric unit test, and help draft/edit markdown write-ups and slide notes; ran all ARP MitM experiments locally and reviewed every change.
